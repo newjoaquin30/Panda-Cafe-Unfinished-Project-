@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    outline: none;
+    box-sizing: border-box;
+    border: none;
+}
+
+:root{
+    --primary-font: "Dancing Script";
+    --secondary-font: "Poppins", sans-serif;
+    --primary-color: rgba(0, 0, 0, 0.807);
+    --secondary-color: white;
+    --tertiary-color: #6F4E37;
+}
+
+.form-container{
+    padding: 4rem 2rem;
+}
+
+form{
+    background: var(--primary-color);
+    padding: 20px 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    width: 52%;
+    overflow-y: scroll;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    scrollbar-color: rgba(0, 0, 0, 0) rgba(0, 0, 0, 0);
+    height: 513px;
+}
+
+.form-container .title{
+    font-family: var(--primary-font);
+    text-transform: uppercase;
+    color: white;
+}
+
+.form-container .title .logo{
+    background: var(--tertiary-color);
+    padding: 5px 5px;
+    border-radius: 100vw;
+}
+
+.form-container .line{
+    border: 1px solid white;
+    margin-top: 0.6rem;
+    margin-bottom: 0.6rem;
+}
+
+.form-container .text{
+    color: #ccc;
+    font-family: var(--secondary-font);
+    margin-top: 0.5rem;
+}
+
+.form-container form label{
+    font-family: var(--secondary-font);
+    color: white;
+}
+
+.form-container form #mail{
+    padding: 10px 10px;
+    font-family: var(--secondary-font);
+    width: 100%;
+    margin-top: 0.6rem;
+    margin-bottom: 0.6rem;
+    border-radius: 5px;
+}
+
+.form-container form #pass{
+    border-radius: 5px;
+    padding: 10px 10px;
+    font-family: var(--secondary-font);
+    width: 100%;
+    margin-top: 0.6rem;
+    margin-bottom: 0.6rem;
+}
+
+.form-container .other{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.form-container .login{
+    padding: 1rem 2rem;
+    margin-top: 1rem;
+    font-family: var(--secondary-font);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    width: 100%;
+    border-radius: 50vw;
+}
+
+.form-container .login:hover{
+    background: var(--tertiary-color);
+    color: white;
+}
+
+.form-container .other .show{
+    font-family: var(--secondary-font);
+    color: white;
+}
+
+.form-container .other a{
+    text-decoration: none;
+    color: white;
+    font-family: var(--secondary-font);
+}
+
+.form-container .acc{
+    text-align: center;
+    margin-top: 1rem;
+    font-family: var(--secondary-font);
+    color: white;
+}
+
+.form-container .acc a{
+    color: white;
+    text-decoration: none;
+}
+
+.form-container form .error{
+    background: red;
+    padding: 10px 10px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--secondary-font);
+    margin-bottom: 0.5rem;
+}
+
+.form-container form ion-icon{
+    font-size: 1.35rem;
+}
+
+.form-container .accounts{
+    list-style: none;
+}
+
+.form-container .accounts .accs.selected{
+    border: 1px solid white;
+    background: rgba(0, 0, 255, 0.707);
+}
+
+
+.form-container .accounts .accs{
+    border: 1px solid white;
+    padding: 10px 10px;
+    margin-top: 1rem;
+    border-radius: 10vw;
+    color: white;
+    font-family: var(--secondary-font);
+    transition: all 0.3s ease;
+}
+
+.form-container .accounts .accs:hover{
+    border: 1px solid rgba(0, 0, 255, 0.707);
+    background: rgba(0, 0, 255, 0.707);
+    cursor: pointer;
+}
+
+.text-aside{
+    position: absolute;
+    background: var(--primary-color);
+    top: 0;
+    right: 0;
+    width: 46%;
+    height: 100%;
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.texts{
+    padding: 200px 50px;
+    margin-top: 2rem;
+}
+
+.texts .logo{
+    background: var(--tertiary-color);
+    padding: 5px 5px;
+    border-radius: 50vw;
+    margin-right: 0.5rem;
+}
+
+.texts .title-text{
+    color: white;
+    font-family: var(--primary-font);
+    font-size: 1.75rem;
+}
+
+.texts .title{
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    color: white;
+    font-family: var(--primary-font);
+    text-transform: uppercase;
+}
+
+.texts .text{
+    color: white;
+    font-size: 1.2rem;
+    font-family: var(--secondary-font);
+    margin-top: 0.6rem;
+}

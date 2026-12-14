@@ -1,0 +1,425 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    outline: none;
+    box-sizing: border-box;
+    border: none;
+}
+
+:root{
+    --primary-font: "Dancing Script";
+    --secondary-font: "Poppins", sans-serif;
+    --primary-color: rgba(13, 13, 13, 0.807);
+    --secondary-color: white;
+    --tertiary-color: #6F4E37;
+}
+
+a{
+    text-decoration: none;
+}
+
+.aside-nav{
+    padding: 4px 4px;
+}
+
+.sidenav{
+    background: var(--primary-color);
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+    padding: 18px 14px;
+    width: 4.35%;
+    position: fixed;
+    height: 98.5%;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    z-index: 2;
+}
+
+.sidenav:hover{
+    width: 20.2%;
+}
+
+.sidenav .name{
+    color: white;
+    display: flex;
+    align-items: center;
+    font-family: var(--primary-font);
+    text-transform: uppercase;
+}
+
+.sidenav .logo{
+    margin-right: 0.7rem;
+    background: var(--tertiary-color);
+    padding: 3px 3px;
+    border-radius: 10vw;
+}
+
+.sidenav .title{
+    display: flex;
+    flex-direction: column;
+}
+
+.sidenav .text{
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: #ccc;
+}
+
+.sidenav .title-nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidenav .title-nav .help ion-icon{
+    color: white;
+    font-size: 1.35rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 2px 2px;
+    border-radius: 10vw;
+}
+
+.sidenav .title-nav .help ion-icon:hover{
+    background: var(--tertiary-color);
+}
+
+.sidenav .line{
+    border: 1px solid rgba(255, 255, 255, 0.269);
+    margin-top: 1rem;
+    border-radius: 10vw;
+    margin-bottom: 1rem;
+}
+
+.sidenav .sidenav-links .nav{
+    list-style: none;
+}
+
+.sidenav .sidenav-links .nav .nav-link{
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.sidenav .sidenav-links .nav .nav-link a{
+    color: white;
+    font-family: var(--secondary-font);
+    display: flex;
+    border-radius: 5px;
+    align-items: center;
+    padding: 8px 8px;
+    transition: all 0.3s ease;
+}
+
+.sidenav .sidenav-links .nav .nav-link a:hover{
+    background: var(--tertiary-color);
+}
+
+.sidenav .sidenav-links .nav .nav-link a ion-icon{
+    margin-right: 0.5rem;
+}
+
+.sidenav .sidenav-links .nav .nav-link.selected{
+    background: #6f4e377d;
+    border-radius: 5px;
+}
+
+.sidenav:hover .account{
+    display: block;
+}
+
+.sidenav .account{
+    display: none;
+    margin-top: 8.5rem;
+    font-family: var(--secondary-font);
+    color: white;
+}
+
+.sidenav .account .line.second{
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    margin-bottom: 0.65rem;
+}
+
+.sidenav .account .account-details .user .name-account{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidenav .account .account-details{
+    display: flex;
+    align-items: center;
+}
+
+.sidenav .account .account-details img{
+    max-width: 40px;
+    border-radius: 5px;
+    margin-right: 0.5rem;
+}
+
+.sidenav .account-details .user .email{
+    font-size: 0.8rem;
+    color: #ccc;
+}
+
+.sidenav .account-details .user .name-account ion-icon{
+    cursor: pointer;
+}
+
+.sidenav .support{
+    list-style: none;
+}
+
+.sidenav .supports .support a{
+    color: white;
+    font-family: var(--secondary-font);
+    border-radius: 5px;
+    align-items: center;
+    padding: 8px 8px;
+    display: flex;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.sidenav .supports .support a:hover{
+    background: var(--tertiary-color);
+}
+
+.sidenav .supports .support a ion-icon{
+    margin-right: 0.5rem;
+}
+
+.navigation-panel{
+    padding: 4px 4px;
+}
+
+.navigator-panel{
+    background: var(--primary-color);
+    border-radius: 6px;
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    position: fixed;
+    left: 5%;
+    top: 0.7%;
+    padding: 13px 20px;
+    color: white;
+    width: 94.5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1;
+}
+
+.navigation-panel .main-nav{
+    font-family: var(--secondary-font);
+    font-weight: 500;
+    font-size: 1.05rem;
+}
+
+.navigation-panel .search input{
+    font-family: var(--secondary-font);
+    padding: 7px 7px;
+    border-radius: 10vw;
+    margin-right: 15rem;
+    width: 110%;
+}
+
+.navigator-panel .icons{
+    color: white;
+}
+
+.navigator-panel .logout{
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navigator-panel .logout a{
+    color: white;
+    font-family: var(--secondary-font);
+}
+
+.navigator-panel ion-icon{
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.navigator-panel .logout .user-name{
+    font-family: var(--secondary-font);
+    background: var(--tertiary-color);
+    padding: 5px 5px;
+    border: 1px solid rgba(255, 255, 255, 0.553);
+    border-radius: 10vw;
+    font-size: 0.95rem;
+}
+
+.my-orders-container{
+    padding: 2rem 2rem;
+    margin-top: 3.5rem;
+    margin-left: 3.5rem;
+    font-family: var(--secondary-font);
+}
+
+.order-box{
+    margin-top: 2rem;
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    background: #cccccc68;
+    padding: 15px 15px;
+    border-radius: 10px;
+}
+
+.order-box .line{
+    border: 1px solid #ccc;
+    margin-top: 0.5rem;
+    margin-bottom: 0.65rem;
+}
+
+.order-box .order .cards table{
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.order-box .order .cards th{
+    border: 1px solid black;
+    padding: 10px 20px;
+    margin: auto;
+    text-align: center;
+}
+
+.order-box .order .cards td{
+    border: 1px solid black;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+.order .cards table .none{
+    background: rgb(255, 55, 55);
+    padding: 14px 14px;
+    color: white;
+    text-align: center;
+}
+
+.order .cards table td .delete{
+    font-family: var(--secondary-font);
+    background: rgb(255, 19, 19);
+    padding: 10px 30px;
+    border-radius: 10vw;
+    cursor: pointer;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.order .cards table td .delete:hover{
+    background: rgb(202, 15, 15);
+}
+
+.order .cards .total-price{
+    margin-top: 0.5rem;
+}
+
+.products-container{
+    padding: 15px 15px;
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    background: #cccccc68;
+    border-radius: 10px;
+    margin-top: 3rem;
+}
+
+.products-container .line{
+    border: 1px solid #ccc;
+    margin-top: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+
+.products-container .products .card table{
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.products-container .products .card table th{
+    border: 1px solid black;
+    padding: 10px 20px;
+    margin: auto;
+}
+
+.products-container .products .card table td{
+    border: 1px solid black;
+    padding: 10px 20px;
+    margin: auto;
+}
+
+.products .card table td .delete{
+    font-family: var(--secondary-font);
+    background: rgb(255, 19, 19);
+    padding: 10px 30px;
+    border-radius: 10vw;
+    cursor: pointer;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.products .card table td .delete:hover{
+    background: rgb(202, 15, 15);
+}
+
+.products .card table .none{
+    background: rgb(255, 55, 55);
+    padding: 14px 14px;
+    text-align: center;
+    color: white;
+}
+
+.products .card table td{   
+    text-align: center;
+}
+
+.products .card .total-price{
+    margin-top: 0.5rem;
+}
+
+.order .cards form .order-submit{
+    background: rgb(0, 223, 0);
+    padding: 10px 10px;
+    font-family: var(--secondary-font);
+    margin-top: 0.4rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    color: white;
+}
+
+.order .cards form .order-submit:hover{
+    background: rgb(0, 178, 0);
+}
+
+.products .card form .order-submit{
+    background: rgb(0, 223, 0);
+    padding: 10px 10px;
+    font-family: var(--secondary-font);
+    margin-top: 0.4rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    color: white;
+}
+
+.products .card form .order-submit:hover{
+    background: rgb(0, 178, 0);
+}
