@@ -1,5 +1,47 @@
 <?php
+    session_start();
     require_once "components/model/connection.php";
+
+    // ---- Handle the sign-up form (runs before any HTML is sent) ----
+    if($_SERVER["REQUEST_METHOD"] === "POST"){
+        $fname = trim($_POST["fname"] ?? "");
+        $mname = trim($_POST["mname"] ?? "");
+        $lname = trim($_POST["lname"] ?? "");
+        $email = trim($_POST["email"] ?? "");
+        $password = $_POST["password"] ?? "";
+        $cpass = $_POST["cpass"] ?? "";
+
+        if($fname === ""){
+            $em = "First name is required.";
+        }else if($mname === ""){
+            $em = "Middle name is required.";
+        }else if($lname === ""){
+            $em = "Last name is required.";
+        }else if($email === "" || !filter_var($email, FILTER_VALIDATE_EMAIL)){
+            $em = "A valid email is required.";
+        }else if($password === ""){
+            $em = "Password is required.";
+        }else if(strlen($password) < 8){
+            $em = "Password must be at least 8 characters.";
+        }else if($password !== $cpass){
+            $em = "Passwords do not match.";
+        }else{
+            try{
+                $hash = password_hash($password, PASSWORD_DEFAULT);
+                $stmt = $conn->prepare("INSERT INTO `register-table` (fname, mname, lname, email, password) VALUES (?, ?, ?, ?, ?)");
+                $stmt->execute([$fname, $mname, $lname, $email, $hash]);
+
+                header("Location: login.php?success=" . urlencode("Your account has been created successfully!"));
+                exit;
+            }catch(PDOException $e){
+                // 1062 = duplicate entry (email already registered)
+                $em = ($e->errorInfo[1] ?? 0) == 1062 ? "User already taken." : "Something went wrong. Please try again.";
+                if(($e->errorInfo[1] ?? 0) != 1062) error_log($e->getMessage());
+            }
+        }
+        header("Location: register.php?error=" . urlencode($em));
+        exit;
+    }
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -26,7 +68,7 @@
                 <div class="line"></div>
                 <?php if(isset($_GET["error"])){ ?>
                     <div class="error">
-                        <ion-icon name="close-outline"></ion-icon><?php echo $_GET["error"]; ?><ion-icon name="close-outline"></ion-icon>
+                        <ion-icon name="close-outline"></ion-icon><?= htmlspecialchars($_GET["error"]) ?><ion-icon name="close-outline"></ion-icon>
                     </div>
                 <?php } ?>
                 <label for="fname">First Name: </label><br>
@@ -50,47 +92,3 @@
     <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
 </body>
 </html>
-<?php
-    if(isset($_POST["fname"]) &&
-       isset($_POST["mname"]) &&
-       isset($_POST["lname"]) &&
-       isset($_POST["email"]) &&
-       isset($_POST["password"])){
-        $fname = $_POST["fname"];
-        $mname = $_POST["mname"];
-        $lname = $_POST["lname"];
-        $email = $_POST["email"];
-        $password = $_POST["password"];
-
-        $data = "fname=".$fname."&mname=".$mname."&lname=".$lname;
-
-        if(empty($fname)){
-            $em = "First name is required.";
-            header("Location: register.php?error=$em&$data");
-        }else if(empty($mname)){
-            $em = "Middle name is required.";
-            header("Location: register.php?error=$em&$data");
-        }else if(empty($lname)){
-            $em = "Last name is required.";
-            header("Location: register.php?error=$em&$data");
-        }else if(empty($email)){
-            $em = "Email is required.";
-            header("Location: register.php?error=$em&$data");
-        }else if(empty($password)){
-            $em = "Password is required.";
-            header("Location: register.php?error=$em&$data");
-        }else{
-            try{
-            $hash = password_hash($password, PASSWORD_DEFAULT);
-            $sql = "INSERT INTO `register-table` (fname, mname, lname, email, password) VALUES (?, ?, ?, ?, ?)";
-            $stmt = $conn->prepare($sql);
-            $stmt->execute([$fname, $mname, $lname, $email, $hash]);
-
-            header("Location: login.php?success=Your account has been created successfully!");
-            }catch(PDOException $e){
-                $em = "User already taken.";
-                header("Location: register.php?error=$em");
-            }
-        }
-    }
-?>
