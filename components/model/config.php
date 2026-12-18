@@ -1,6 +1,5 @@
 <?php
-    // Copy this file to config.php and fill in your own values.
-    // config.php is git-ignored so your passwords never get uploaded.
+
     return [
         "db" => [
             "host" => "127.0.0.1",
