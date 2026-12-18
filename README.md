@@ -1,9 +1,1 @@
-﻿# Panda-Cafe-Unfinished-Project-
-A project that I did not finished because it consumed my time / free time ;-;
-
-# What are missing?
-- Contact services
-- Settings Page
-- Dark mode
-- Responsive Design
-- Profile Management
+﻿# Panda-Cafe
