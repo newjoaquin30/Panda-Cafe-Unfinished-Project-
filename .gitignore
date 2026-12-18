@@ -1,0 +1,9 @@
+# Local settings with passwords. Never upload this file.
+components/model/config.php
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
