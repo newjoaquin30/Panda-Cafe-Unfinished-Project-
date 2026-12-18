@@ -1,6 +1,37 @@
 <?php
     session_start();
     require_once "components/model/connection.php";
+
+    // ---- Handle the sign-in form (runs before any HTML is sent) ----
+    if($_SERVER["REQUEST_METHOD"] === "POST"){
+        $email = trim($_POST["email"] ?? "");
+        $password = $_POST["password"] ?? "";
+
+        if($email === ""){
+            $em = "Email is required.";
+        }else if($password === ""){
+            $em = "Password is required.";
+        }else{
+            $stmt = $conn->prepare("SELECT * FROM `register-table` WHERE email = ?");
+            $stmt->execute([$email]);
+            $user = $stmt->fetch();
+
+            if($user && password_verify($password, $user["password"])){
+                session_regenerate_id(true);
+                $_SESSION["id"] = $user["id"];
+                $_SESSION["email"] = $user["email"];
+                $_SESSION["fname"] = $user["fname"];
+                $_SESSION["mname"] = $user["mname"];
+                $_SESSION["lname"] = $user["lname"];
+                header("Location: pages/dashboard.php");
+                exit;
+            }
+            $em = "Incorrect email or password.";
+        }
+        header("Location: login.php?error=" . urlencode($em));
+        exit;
+    }
+
     $result = $conn->query("SELECT `email` FROM `register-table` ORDER BY `date-registered`");
 ?>
 <!DOCTYPE html>
@@ -20,7 +51,7 @@
                 <div class="line"></div>
                 <?php if(isset($_GET["error"])){ ?>
                     <div class="error">
-                        <ion-icon name="close-outline"></ion-icon><?php echo $_GET["error"]; ?><ion-icon name="close-outline"></ion-icon>
+                        <ion-icon name="close-outline"></ion-icon><?= htmlspecialchars($_GET["error"]) ?><ion-icon name="close-outline"></ion-icon>
                     </div>
                 <?php } ?>
                 <label for="Email">Email: </label><br>
@@ -58,46 +89,3 @@
     <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
 </body>
 </html>
-<?php 
-    if(isset($_POST["email"]) && isset($_POST["password"])){
-        $email = $_POST["email"];
-        $password = $_POST["password"];
-
-        if(empty($email)){
-            $em = "Email is required.";
-            header("Location: login.php?error=$em");
-        }else if(empty($password)){
-            $em = "Password is required.";
-            header("Location: login.php?error=$em");
-        }else{
-            $sql = "SELECT * FROM `register-table` WHERE email = ?";
-            $stmt = $conn->prepare($sql);
-            $stmt->execute([$email]);
-
-            if($stmt->rowCount() == 1){
-                $user = $stmt->fetch();
-                $address = $user["email"];
-                $pass = $user["password"];
-                $firstname = $user["fname"];
-                $middlename = $user["mname"];
-                $lastname = $user["lname"];
-                $id = $user["id"];
-                if($address === $email){
-                    if(password_verify($password, $pass)){
-                        $_SESSION["email"] = $address;
-                        $_SESSION["fname"] = $firstname;
-                        $_SESSION["mname"] = $middlename;
-                        $_SESSION["lname"] = $lastname;
-                        header("Location: pages/dashboard.php");
-                    }else{
-                        $em = "Incorrect email or password";
-                        header("Location: login.php?error=$em");
-                    }
-                }
-            }else{
-                $em = "Email is not registered.";
-                header("Location: login.php?error=$em");
-            }
-        }
-    }
-?>
