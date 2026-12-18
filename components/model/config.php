@@ -10,9 +10,9 @@
         "mail" => [
             "host"      => "smtp.gmail.com",
             "port"      => 587,
-            "username"  => "gmailnijoaquin@gmail.com",
-            "password"  => "passwordnijoaquin",
-            "from"      => "gmailnijoaquin@gmail.com",
+            "username"  => "your-gmail@gmail.com",
+            "password"  => "your-16-char-app-password",
+            "from"      => "your-gmail@gmail.com",
             "from_name" => "Panda Cafe",
         ],
     ];
